@@ -1,0 +1,26 @@
+name: Setup wpm
+description: Download, install, and setup wpm to your path.
+author: trywpm
+
+branding:
+  icon: play-circle
+  color: orange
+
+inputs:
+  wpm-version:
+    description: The version of wpm to install. (e.g. "v0.5.0")
+    required: false
+
+runs:
+  using: "composite"
+  steps:
+  - name: Install wpm
+    shell: bash
+    run: |
+      curl -fsSL https://wpm.so/install | bash -s -- ${{ inputs.wpm-version }}
+
+  - name: Debug info
+    shell: bash
+    run: |
+      echo "wpm path: $(which wpm)"
+      echo "wpm version: $(wpm --version)"
